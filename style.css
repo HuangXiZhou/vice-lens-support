@@ -1,0 +1,38 @@
+:root {
+  color-scheme:dark;
+  --text:#fff9f6;
+  --muted:#c8bed2;
+  --amber:#ffca77;
+  --line:#40364c;
+  line-height:1.62;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:clamp(1rem, .93rem + .28vw, 1.18rem);
+  background:#0d0a14;
+  color:var(--text);
+}
+* {box-sizing:border-box}
+body {max-width:45rem; margin:auto; padding:0 clamp(1.25rem,5vw,3.25rem) 2rem}
+nav,footer,.brand {display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1.25rem}
+nav,footer {justify-content:space-between; font-size:.91rem}
+nav {padding:1rem 0; border-bottom:1px solid var(--line)}
+footer {border-top:1px solid var(--line); margin-top:3.25rem; padding:1rem 0; color:var(--muted)}
+a {color:var(--amber); text-underline-offset:.22em; text-decoration-thickness:1px; overflow-wrap:anywhere}
+a:hover {color:var(--text)}
+nav a,footer a {min-height:44px; display:inline-flex; align-items:center}
+:focus-visible {outline:solid 3px #65ebdf; outline-offset:5px}
+.brand {color:var(--text); text-decoration:none; font-weight:900; letter-spacing:-.045em; font-size:1.24rem; font-style:italic; gap:.62em}
+.brand:before {content:""; width:1.65em; height:1.65em; border-radius:50%;
+  background:linear-gradient(#ffca77 5%,#ff8a70 37%,#ff588b 65%,#ac78ff);
+  mask:linear-gradient(black 49%, transparent 49% 53.7%, black 53.7% 63.7%, transparent 63.7% 69.6%,black 69.6% 78.1%,transparent 78.1% 84.4%,black 84.4% 91%,transparent 91% 96%,black 96%)}
+h1,h2 {line-height:1.18; text-wrap:balance}
+h1 {font-size:clamp(2.25rem,6.4vw,3.75rem); letter-spacing:-.045em; margin:1.7em 0 .32em}
+h2 {font-size:1.23rem; letter-spacing:-.02em; margin:2.15em 0 .45em}
+p {color:var(--muted); margin:.5em 0 1em; text-wrap:pretty}
+strong {color:var(--text); font-weight:600}
+.intro {font-size:1.12rem; color:var(--text); margin-bottom:1.5em}
+.contact {display:inline-flex; flex-wrap:wrap; align-items:center; min-height:48px; font-weight:600}
+.meta {font-size:.9rem}
+[lang=zh-Hans] p {line-height:1.85}
+body:target > [lang=en],body:not(:target) > [lang=zh-Hans] {display:none}
+@media(max-width:360px){nav,footer{gap:.15rem .65rem}}
+@media print {body{background:white}h1,h2,p,a,strong,.brand{color:black}nav,footer{display:none}}
